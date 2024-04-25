@@ -1,7 +1,7 @@
 // Place for Header!!
 
 /* Error handler1: deals with all errors with are atoi related
-    
+
 */
 #include <stdlib.h>
 #include <stdio.h>
@@ -38,7 +38,7 @@ int ft_atoi(char *str)
     else if (*str == '+')
         str++;
     while ((*str >= '0') && (*str <= '9'))
-    {   
+    {
         no_error = 1; // flag used to check if no error spot during iter
         if (result > 0)
             result = result * 10;
@@ -53,7 +53,7 @@ int ft_atoi(char *str)
 Node create_node(char *arr[])
 {
 
-} 
+}
 
 
 int is_digit(char c)
@@ -79,7 +79,8 @@ int ft_block_count(char *str)
     i = 0;
     while (str[i])
     {
-        // usleep(250000);
+        // usleep(125000);
+        // printf("ok\n");
         if (is_digit(str[i]) && is_space(str[i+1]))
             count_block++;
         i++;
@@ -87,22 +88,60 @@ int ft_block_count(char *str)
     return (count_block);
 }
 
+char *ft_strncpy(char *dest, char *str, int num)
+{
+    int i;
+
+    i = 0;
+    while (num > i)
+    {
+        dest[i] = str[i];
+        i++;
+    }
+    dest[i] = '\0';
+    return dest;
+}
+
 int *split_int(char *str)
 {
     int block_num;
+    int curr_block;
+    int block_pos;
     int *arr;
+    int i;
+    char *buffer;
 
     block_num = ft_block_count(str);
-    printf("--%d", block_num);
     arr = (int *)malloc(sizeof(int) * block_num);
+    i = 0;
+    curr_block = 0;
+    block_pos = -2; // -2 becouse
     if (arr == NULL)
         ft_error();   // be carefull coz u have many places leading to this function
-    
-    // arr[0] = 1214;
-    arr[1] = 2;
-
-    // printf("%d", arr[1]);
-    // free(arr);
+    while (str[i])
+    {
+        if (is_digit(str[i]) && is_space(str[i+1]))
+        {
+            //printf("Actual lenght of string to cut: %d\n", i - block_pos);
+            buffer = (char *)malloc(sizeof(char) * (i - block_pos) + 10);
+            buffer = ft_strncpy(buffer, str, (i - block_pos) + 1);
+            //arr[curr_block] = ft_atoi(buffer);
+            curr_block++;
+            //printf("Extracted string: %s\n", buffer);
+            free(buffer);
+            block_pos = i;
+            //str[i];
+        printf("---Check position in string: %c\n",str[1]);
+        }
+        str++;
+        i++;
+    }
+    i = 0;
+    while (block_num > i)
+    {
+        //printf("Numbers after extraction: %d\n", arr[i]);
+        i++;
+    }
     return arr;
 }
 
