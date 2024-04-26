@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <unistd.h>
+#include <limits.h>
 
 typedef struct Node
 {
@@ -19,10 +20,10 @@ void ft_error(void)
     exit (1);
 }
 
-int ft_atoi(char *str)
+long ft_atoi(char *str)
 {
     int is_negative;
-    int result;
+    long result;
     int no_error;
 
     is_negative = 1;
@@ -79,8 +80,6 @@ int ft_block_count(char *str)
     i = 0;
     while (str[i])
     {
-        // usleep(125000);
-        // printf("ok\n");
         if (is_digit(str[i]) && is_space(str[i+1]))
             count_block++;
         i++;
@@ -102,46 +101,81 @@ char *ft_strncpy(char *dest, char *str, int num)
     return dest;
 }
 
-int *split_int(char *str)
+void *ft_extract(char *str, long **arr, int block_num)
 {
-    int block_num;
-    int curr_block;
-    int block_pos;
-    int *arr;
-    int i;
     char *buffer;
-
-    block_num = ft_block_count(str);
-    arr = (int *)malloc(sizeof(int) * block_num);
+    int curr_block;
+    int begin_block;
+    int block_size;
+    int i;
+    
     i = 0;
     curr_block = 0;
-    block_pos = -2; // -2 becouse
-    if (arr == NULL)
-        ft_error();   // be carefull coz u have many places leading to this function
+    begin_block = -1; // -2 becouse
     while (str[i])
     {
         if (is_digit(str[i]) && is_space(str[i+1]))
-        {
-            //printf("Actual lenght of string to cut: %d\n", i - block_pos);
-            buffer = (char *)malloc(sizeof(char) * (i - block_pos) + 10);
-            buffer = ft_strncpy(buffer, str, (i - block_pos) + 1);
-            //arr[curr_block] = ft_atoi(buffer);
+        {   
+            block_size = i - begin_block;
+            buffer = (char *)malloc(sizeof(char) * (i - begin_block) + 2); // consider guard check for alloc
+            buffer = ft_strncpy(buffer, str + (begin_block + 1), (i - begin_block) + 1);
+            (*arr)[curr_block] = ft_atoi(buffer);
             curr_block++;
-            //printf("Extracted string: %s\n", buffer);
             free(buffer);
-            block_pos = i;
-            //str[i];
-        printf("---Check position in string: %c\n",str[1]);
+            begin_block = i;
         }
-        str++;
         i++;
     }
+}
+
+void is_in_range(long *arr, int block_num)
+{
+    int i;
+
     i = 0;
     while (block_num > i)
     {
-        //printf("Numbers after extraction: %d\n", arr[i]);
+        if (arr[i] > INT_MAX || arr[i] < INT_MIN)
+            ft_error();
         i++;
     }
+}
+
+void is_duplicate(long *arr, int block_num)
+{
+    int i;
+    int j;
+    int is_duplicated;
+
+    i = 0;
+    is_duplicated = 0;
+    while (block_num > i)
+    {
+        j = 0;
+        while ((i - j) > 0)
+        {
+            if (arr[i] == arr[j])
+                ft_error();
+            j++;
+        }
+        i++;
+    }
+}
+
+long *split_int(char *str)
+{
+    int block_num;
+    long *arr;
+    int i;
+
+    block_num = ft_block_count(str);
+    arr = (long *)malloc(sizeof(long) * block_num);
+    if (arr == NULL)
+        ft_error();   // be carefull coz u have many places leading to this function
+    ft_extract(str, &arr, block_num);
+    is_in_range(arr, block_num);
+    is_duplicate(arr, block_num);
+
     return arr;
 }
 
