@@ -1,3 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   str_to_arr.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/04/29 13:17:53 by pruszkie          #+#    #+#             */
+/*   Updated: 2024/04/29 17:21:39 by pruszkie         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+
 #include "push_swap.h"
 
 int is_digit(char c)
@@ -37,14 +50,14 @@ void *ft_extract(char *str, long **arr, int block_num)
     int begin_block;
     int block_size;
     int i;
-    
+
     i = 0;
     curr_block = 0;
     begin_block = -1; // -2 becouse
     while (str[i])
     {
         if (is_digit(str[i]) && is_space(str[i+1]))
-        {   
+        {
             block_size = i - begin_block;
             buffer = (char *)malloc(sizeof(char) * (i - begin_block) + 2); // consider guard check for alloc
             buffer = ft_strncpy(buffer, str + (begin_block + 1), (i - begin_block) + 1);
@@ -54,7 +67,13 @@ void *ft_extract(char *str, long **arr, int block_num)
             begin_block = i;
         }
         i++;
-    }
+    }    //int count_nodes = ft_count_nodes(stack_a);
+
+    //if (ft_count_nodes(stack_a) == 0)
+    //    ft_errorprompt(); // check if this is nesesarry
+
+    //if (ft_count_nodes(stack_a) == 1)
+    //    ft_errorprompt(); // check if this is nesesarry
 }
 
 long *ft_split_int(char *str, int *block_num)

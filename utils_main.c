@@ -44,3 +44,18 @@ char *ft_strncpy(char *dest, char *str, int num)
     dest[i] = '\0';
     return dest;
 }
+
+int ft_count_nodes(Node *head)
+{
+    int counter;
+    Node *curr;
+
+    curr = head;
+    counter = 0;
+    while (curr != NULL)
+    {
+        curr = curr->next;
+        counter++;
+    }
+    return counter;
+}

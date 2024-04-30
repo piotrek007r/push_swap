@@ -1,10 +1,16 @@
-// Place for Header!!
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/04/29 13:22:06 by pruszkie          #+#    #+#             */
+/*   Updated: 2024/04/29 17:40:37 by pruszkie         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "push_swap.h"
-
-/* Error handler1: deals with all errors with are atoi related
-
-*/
 
 Node print_list(Node *head)
 {
@@ -31,78 +37,16 @@ void delete_list(Node **head)
     }
 }
 
-
-int ft_count_nodes(Node *head)
-{
-    int counter;
-    Node *curr;
-
-    curr = head;
-    counter = 0;
-    while (curr != NULL)
-    {
-        curr = curr->next;
-        counter++;
-    }
-    return counter;
-}
-
-Node *ft_swap_op(Node *head)
-{
-    Node *temp;
-    
-    temp = head->next;
-    if (head != NULL && head->next != NULL) {
-        head->next = temp->next;
-        temp->next = head;
-        head = temp; 
-    }
-    return head;
-}
-
-void ft_push_op(Node **stack_src, Node **stack_dest)
-{
-    Node *node_to_push;
-
-    node_to_push = *stack_src;
-    *stack_src = (*stack_src)->next;
-    node_to_push->next = *stack_dest; 
-    *stack_dest = node_to_push;
-}
-
-Node *ft_rotate_op(Node *head)
-{
-    Node *first_node;
-    Node *last_node;
-    Node *second_node;
-    Node *second_last_node;
-
-    if (head == NULL || head->next == NULL)
-        return head; // No operation needed if list is empty or has only one node
-
-    first_node = head;
-    second_node = head->next;
-    last_node = head;
-    while (last_node->next != NULL)
-    {
-        second_last_node = last_node;
-        last_node = last_node->next;
-    }
-    // Move the first node to the end
-    second_last_node->next = first_node;
-    first_node->next = NULL;
-
-    // Move the last node to the beginning
-    last_node->next = second_node;
-    head = last_node;
-
-    printf("last_node: %d\n", head->number);
-
-    return head;
-}
-
 void ft_operations(Node **stack_a, Node **stack_b, int key)
 {
+    //int count_nodes = ft_count_nodes(stack_a);
+
+    //if (ft_count_nodes(stack_a) == 0)
+    //    ft_errorprompt(); // check if this is nesesarry
+
+    //if (ft_count_nodes(stack_a) == 1)
+    //    ft_errorprompt(); // check if this is nesesarry
+
     if (((key == 1) || (key == 3)) && (ft_count_nodes(*stack_a) > 1))
        *stack_a = ft_swap_op(*stack_a);
     if (((key == 2) || (key == 3)) && (ft_count_nodes(*stack_b) > 1))
@@ -113,11 +57,16 @@ void ft_operations(Node **stack_a, Node **stack_b, int key)
         ft_push_op(stack_b, stack_a);
     if (((key == 6) || (key == 8)) && (ft_count_nodes(*stack_a) > 1))
         *stack_a = ft_rotate_op(*stack_a);
-    if (((key == 7) || (key == 8)) && (ft_count_nodes(*stack_a) > 1))
+    if (((key == 7) || (key == 8)) && (ft_count_nodes(*stack_b) > 1))
         *stack_b = ft_rotate_op(*stack_b);
+    if (((key == 9) || (key == 11)) && (ft_count_nodes(*stack_a) > 1))
+        *stack_a = ft_rotaterev_op(*stack_a);
+    if (((key == 10) || (key == 11)) && (ft_count_nodes(*stack_b) > 1))
+        *stack_b = ft_rotaterev_op(*stack_b);
 }
+
 Node *ft_list_cretion (Node *head, int num)
-{   
+{
     Node *new_node = malloc(sizeof(Node));
     if (new_node == NULL)
         ft_error();
@@ -163,21 +112,33 @@ int main(int argc, char *argv[])
         free(arr);
         i++;
     }
-    ft_operations(&stack_a, &stack_b, 6);
+    int key;
 
-    // delete_list(&stack_a);
-    // delete_list(&stack_b);
+    key = 0;
+    while (1)
+    {
+        printf("Type a instruction key: ");
+        scanf("%d", &key);
+        ft_operations(&stack_a, &stack_b, key);
+        if (key == 0)
+            break;
+        printf("\nstack a\n");
+        printf("-------------\n");
 
-    print_list(stack_a);
-    printf("-------------\n");
-    print_list(stack_b);
+        print_list(stack_a);
+        printf("\nstack b:\n");
+        printf("-------------\n");
 
+        print_list(stack_b);
+    }
 }
 
+
+
 /*
-example: 
+example:
 "  -+12 23 111   /15 3 dd"
-"12 555 64 6   81 158"
+"12 555 64 6   81 158 11   66"
 
 */
 
