@@ -8,14 +8,27 @@
 typedef struct Node
 {
     int number;
+    int index;
+    int terget_val;
+    int rot;
+    int type;
+    int rev;
     struct Node *next;
+    struct Node *target;
 } Node;
+
+// main function;
+
+void ft_operations(Node **stack_a, Node **stack_b, int key);
+
 
 // utility functions
 
 long ft_atoi(char *str);
 int ft_count_nodes(Node *head);
+Node *ft_sign_index(Node *head);
 char *ft_strncpy(char *dest, char *str, int num);
+void ft_print_output(int key);
 
 // error handling
 
@@ -37,5 +50,33 @@ Node *ft_swap_op(Node *head);
 void ft_push_op(Node **stack_src, Node **stack_dest);
 Node *ft_rotate_op(Node *head);
 Node *ft_rotaterev_op(Node *head);
+
+// targeting
+
+Node *ft_get_node_to_push(Node *stack_a);
+Node *ft_target(Node **stack_b, Node *cur, int *fl);
+Node *ft_find_max(Node *stack_b, int num);
+
+// calculations
+
+void ft_rot_rev(Node **curr, int len);
+int ft_cheapest_typing(Node **curr, int arr[]);
+void ft_calc_case1(Node **curr, Node **target);
+void ft_calc_case2(Node **curr, Node **target);
+void ft_calc_case3(Node **curr, Node **target);
+void ft_calc_case4(Node **curr, Node **target);
+int ft_calc_case5(Node **curr, Node **target);
+int ft_calc_case6(Node **curr, Node **target);
+void ft_calc_main(Node **curr, Node **target, Node *stack_a, Node *stack_b);
+
+
+// movements
+
+void ft_swap_push(Node **src, Node **dest, Node *to_push);
+void ft_rotate_push(Node **src, Node **dest, Node **to_push);
+void ft_reverse_push(Node **src, Node **dest, Node **to_push);
+void ft_rot_rev_push(Node **src, Node **dest, Node *to_push);
+void ft_rev_rot_push(Node **src, Node **dest, Node *to_push);
+void ft_push_main(Node **src, Node **dest);
 
 #endif

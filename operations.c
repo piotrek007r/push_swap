@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/29 13:16:40 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/04/29 17:28:39 by pruszkie         ###   ########.fr       */
+/*   Updated: 2024/05/04 19:48:52 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,14 @@ Node *ft_swap_op(Node *head)
     Node *temp;
 
     temp = head->next;
-    if (head != NULL && head->next != NULL) {
-        head->next = temp->next;
-        temp->next = head;
-        head = temp;
-    }
+    if (head == NULL || head->next == NULL) 
+        return head;
+    head->next = temp->next;
+    temp->next = head;
+    head = temp;
+    
+    ft_sign_index(head);
+
     return head;
 }
 
@@ -33,6 +36,9 @@ void ft_push_op(Node **stack_src, Node **stack_dest)
     *stack_src = (*stack_src)->next;
     node_to_push->next = *stack_dest;
     *stack_dest = node_to_push;
+
+    ft_sign_index(*stack_src);
+    ft_sign_index(*stack_dest);
 }
 
 Node *ft_rotate_op(Node *head)
@@ -56,6 +62,8 @@ Node *ft_rotate_op(Node *head)
     last_node->next = first_node;
     last_node->next->next = NULL;
 
+    ft_sign_index(head);
+
     return head;
 }
 
@@ -77,6 +85,8 @@ Node *ft_rotaterev_op(Node *head)
     }
     last_node->next = head;
     prev->next = NULL;
+
+    ft_sign_index(last_node);
 
     return last_node;
 }

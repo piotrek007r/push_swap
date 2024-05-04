@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   str_to_arr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/29 13:17:53 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/04/29 17:21:39 by pruszkie         ###   ########.fr       */
+/*   Updated: 2024/05/03 10:53:56 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int ft_block_count(char *str)
     i = 0;
     while (str[i])
     {
-        if (is_digit(str[i]) && is_space(str[i+1]))
+        if (is_digit(str[i]) && !is_digit(str[i+1]))
             count_block++;
         i++;
     }
@@ -56,11 +56,12 @@ void *ft_extract(char *str, long **arr, int block_num)
     begin_block = -1; // -2 becouse
     while (str[i])
     {
-        if (is_digit(str[i]) && is_space(str[i+1]))
+        if (is_digit(str[i]) && !is_digit(str[i+1]))
         {
             block_size = i - begin_block;
             buffer = (char *)malloc(sizeof(char) * (i - begin_block) + 2); // consider guard check for alloc
             buffer = ft_strncpy(buffer, str + (begin_block + 1), (i - begin_block) + 1);
+            // printf("this is a buffer: %s\n", buffer);
             (*arr)[curr_block] = ft_atoi(buffer);
             curr_block++;
             free(buffer);
