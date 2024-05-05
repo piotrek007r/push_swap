@@ -111,7 +111,7 @@ void ft_rev_rot_push(Node **src, Node **dest, Node *to_push)
 }
 
 
-void ft_push_main(Node **src, Node **dest)
+void ft_push_to_b(Node **src, Node **dest)
 {
     Node *to_push;
 

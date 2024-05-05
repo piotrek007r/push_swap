@@ -6,7 +6,7 @@
 /*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/29 13:16:40 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/04 19:48:52 by piotr            ###   ########.fr       */
+/*   Updated: 2024/05/05 23:51:52 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,3 +91,24 @@ Node *ft_rotaterev_op(Node *head)
     return last_node;
 }
 
+void ft_operations(Node **stack_a, Node **stack_b, int key)
+{
+
+    if ((key == 1) || (key == 3))
+       *stack_a = ft_swap_op(*stack_a);
+    if ((key == 2) || (key == 3))
+       *stack_b = ft_swap_op(*stack_b);
+    if ((key == 4) && (ft_count_nodes(*stack_a) > 0))
+        ft_push_op(stack_a, stack_b);
+    if ((key == 5) && (ft_count_nodes(*stack_b) > 0))
+        ft_push_op(stack_b, stack_a);
+    if (((key == 6) || (key == 8)) && (ft_count_nodes(*stack_a) > 1))
+        *stack_a = ft_rotate_op(*stack_a);
+    if (((key == 7) || (key == 8)) && (ft_count_nodes(*stack_b) > 1))
+        *stack_b = ft_rotate_op(*stack_b);
+    if (((key == 9) || (key == 11)) && (ft_count_nodes(*stack_a) > 1))
+        *stack_a = ft_rotaterev_op(*stack_a);
+    if (((key == 10) || (key == 11)) && (ft_count_nodes(*stack_b) > 1))
+        *stack_b = ft_rotaterev_op(*stack_b);
+    ft_print_output(key);
+}

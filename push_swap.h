@@ -19,7 +19,6 @@ typedef struct Node
 
 // main function;
 
-void ft_operations(Node **stack_a, Node **stack_b, int key);
 
 
 // utility functions
@@ -34,7 +33,6 @@ void ft_print_output(int key);
 
 void ft_error(void);
 void is_in_range(long *arr, int block_num);
-void is_duplicate(long *arr, int block_num);
 
 // input formatting
 
@@ -50,12 +48,15 @@ Node *ft_swap_op(Node *head);
 void ft_push_op(Node **stack_src, Node **stack_dest);
 Node *ft_rotate_op(Node *head);
 Node *ft_rotaterev_op(Node *head);
+void ft_operations(Node **stack_a, Node **stack_b, int key);
 
 // targeting
 
 Node *ft_get_node_to_push(Node *stack_a);
 Node *ft_target(Node **stack_b, Node *cur, int *fl);
 Node *ft_find_max(Node *stack_b, int num);
+Node *ft_target_in_a(Node **stack_b, Node *cur, int *fl);
+
 
 // calculations
 
@@ -77,6 +78,6 @@ void ft_rotate_push(Node **src, Node **dest, Node **to_push);
 void ft_reverse_push(Node **src, Node **dest, Node **to_push);
 void ft_rot_rev_push(Node **src, Node **dest, Node *to_push);
 void ft_rev_rot_push(Node **src, Node **dest, Node *to_push);
-void ft_push_main(Node **src, Node **dest);
+void ft_push_to_b(Node **src, Node **dest);
 
 #endif

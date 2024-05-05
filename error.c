@@ -19,23 +19,24 @@ void is_in_range(long *arr, int block_num)
     }
 }
 
-void is_duplicate(long *arr, int block_num)
-{
-    int i;
-    int j;
-    int is_duplicated;
+// void is_duplicate(long *arr, int block_num)
+// {
+//     int i;
+//     int j;
+//     int is_duplicated;
 
-    i = 0;
-    is_duplicated = 0;
-    while (block_num > i)
-    {
-        j = 0;
-        while ((i - j) > 0)
-        {
-            if (arr[i] == arr[j])
-                ft_error();
-            j++;
-        }
-        i++;
-    }
-}
+//     i = 0;
+//     is_duplicated = 0;
+//     while (block_num > i)
+//     {
+//         j = 0;
+//         while ((i - j) > 0)
+//         {
+//             if (arr[i] == arr[j])
+//                 ft_error();
+//             j++;
+//         }
+//         i++;
+//     }
+// }
+

@@ -1,12 +1,12 @@
 #include "push_swap.h"
 
-Node *ft_find_max(Node *stack_b, int num)
+Node *ft_find_max(Node *stack, int num)
 {
     Node *curr;
     Node *max;
 
-    curr = stack_b;
-    max = NULL;
+    curr = stack;
+    max = stack;
     while (curr != NULL)
     {
         if(num < curr->number)
@@ -54,6 +54,31 @@ Node *ft_target(Node **stack_b, Node *cur, int *fl)
             if (target != NULL)
                 if (target->number < temp->number)
                     if (temp->number < cur->number)
+                        target = temp;
+            temp = temp->next;
+        }
+        return (target);
+}
+
+Node *ft_target_in_a(Node **stack_b, Node *cur, int *fl)
+{
+    Node *temp;
+    Node *target;
+    Node *max;
+
+    temp = *stack_b;
+    target = NULL;
+        *fl = 0;
+        while (temp != NULL)
+        {
+            if (cur->number < temp->number && *fl != 1)
+            {
+                target = temp;
+                *fl = 1;
+            }
+            if (target != NULL)
+                if (target->number > temp->number)
+                    if (temp->number > cur->number)
                         target = temp;
             temp = temp->next;
         }
