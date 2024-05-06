@@ -6,11 +6,24 @@
 /*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/29 13:22:06 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/06 14:58:54 by piotr            ###   ########.fr       */
+/*   Updated: 2024/05/06 23:02:39 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+Node print_list(Node *head)
+{
+    Node *current;
+
+    current = head;
+    while (current != NULL)
+    {
+        printf("Node: %d -num: %d -val: %d - type %d rot %d rev %d\n", current->index, current->number, current->terget_val, current->type, current->rot, current->rev);
+        
+        current = current->next;
+    }
+}
 
 Node *ft_list_cretion (Node *head, int num)
 {
@@ -123,12 +136,11 @@ int main(int argc, char *argv[])
         i++;
     }
     ft_sorting_alg(&stack_a);
-    // print_list(*stack_a);
+    // print_list(stack_a);
 
     delete_list(&stack_a);
 }
 
-    // print_list(stack_a);
 /*
 example:
 "  -+12 23 111   /15 3 dd"
@@ -146,23 +158,14 @@ Sure, here are five similar tests for your function:
 4. `"-50 250 225 -150 440 305 -100 650 125 -50 370 450 0 700 -250 505 550 200 760 25"`
 5. `"60 300 270 -180 528 366 -120 780 150 -60 444 540 0 840 -300 606 660 240 912 30"`
 
+ "0 300 270 -180 528 366 -120 78 54 1048 3 45 12 0 -69 1011 354 87 43 666 19 5 97 888 33 14 777"
 */
+
 
 
 // testing functions:
 
-// Node print_list(Node *head)
-// {
-//     Node *current;
 
-//     current = head;
-//     while (current != NULL)
-//     {
-//         printf("Node: %d -num: %d -val: %d - type %d rot %d rev %d\n", current->index, current->number, current->terget_val, current->type, current->rot, current->rev);
-        
-//         current = current->next;
-//     }
-// }
 
 // void test_foo(Node **stack_a, Node **stack_b)
 // {

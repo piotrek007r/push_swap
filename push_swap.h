@@ -5,6 +5,7 @@
 # include <unistd.h>
 # include <limits.h>
 # include <stdbool.h>
+# include <string.h>
 
 typedef struct Node
 {
@@ -44,7 +45,7 @@ void ft_is_sorted(Node *head);
 int is_digit(char c);
 int is_space(char c);
 int ft_block_count(char *str);
-void *ft_extract(char *str, long **arr, int block_num);
+void ft_extract(char *str, long **arr, int block_num);
 long *ft_split_int(char *str, int *block_num);
 
 // operations

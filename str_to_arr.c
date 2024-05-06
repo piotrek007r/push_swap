@@ -6,7 +6,7 @@
 /*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/29 13:17:53 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/05 22:33:03 by piotr            ###   ########.fr       */
+/*   Updated: 2024/05/06 23:00:32 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ int ft_block_count(char *str)
     return (count_block);
 }
 
-void *ft_extract(char *str, long **arr, int block_num)
+void ft_extract(char *str, long **arr, int block_num)
 {
     char *buffer;
     int curr_block;
@@ -56,10 +56,17 @@ void *ft_extract(char *str, long **arr, int block_num)
     begin_block = -1; // -2 becouse
     while (str[i])
     {
+            if(str[i+1] == '\0')
+            {
+                return;
+            }
+                printf("-----------shit happens %c\n", str[i]);
         if (is_digit(str[i]) && !is_digit(str[i+1]))
         {
             block_size = i - begin_block;
-            buffer = (char *)malloc(sizeof(char) * (i - begin_block) + 2); // consider guard check for alloc
+            buffer = (char *)malloc(sizeof(char) * (block_size + 2)); // consider guard check for alloc
+            if (buffer == NULL)
+                exit (1);
             buffer = ft_strncpy(buffer, str + (begin_block + 1), (i - begin_block) + 1);
             (*arr)[curr_block] = ft_atoi(buffer);
             curr_block++;
