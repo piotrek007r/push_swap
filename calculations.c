@@ -38,25 +38,25 @@ int ft_cheapest_typing(Node **curr, int arr[])
     return  cheapest;
 }
 
-void ft_calc_case1(Node **curr, Node **target)
+void ft_calc_case1(Node **curr)
 {
     (*curr)->terget_val = 1;
     (*curr)->type = 1;
 }
 
-void ft_calc_case2(Node **curr, Node **target)
+void ft_calc_case2(Node **curr)
 {
     (*curr)->terget_val = 2;
     (*curr)->type = 2;
 }
 
-void ft_calc_case3(Node **curr, Node **target)
+void ft_calc_case3(Node **curr)
 {
     (*curr)->terget_val = 2;
     (*curr)->type = 3;
 }
 
-void ft_calc_case4(Node **curr, Node **target)
+void ft_calc_case4(Node **curr)
 {
     (*curr)->terget_val = 2;
     (*curr)->type = 4;
@@ -84,13 +84,13 @@ void ft_calc_main(Node **curr, Node **target, Node *stack_a, Node *stack_b)
     int arr[4] = {0, 0, 0, 0};
 
     if (((*curr)->index == 1) && ((*target)->index == 1))
-        ft_calc_case1(curr, target);
+        ft_calc_case1(curr);
     else if (((*curr)->index == 2) && ((*target)->index == 1))
-        ft_calc_case2(curr, target);
+        ft_calc_case2(curr);
     else if (((*curr)->index == 1) && ((*target)->index == 2))
-        ft_calc_case3(curr, target);
+        ft_calc_case3(curr);
     else if (((*curr)->index == 2) && ((*target)->index == 2))
-        ft_calc_case4(curr, target);
+        ft_calc_case4(curr);
     else
     {
         ft_rot_rev(curr, ft_count_nodes(stack_a));

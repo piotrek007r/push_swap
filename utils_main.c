@@ -108,3 +108,33 @@ void ft_print_output(int key)
         write(1, "rrr", 3);
     write(1, "\n", 2);
 }
+
+void delete_list(Node **head)
+{
+    Node *prev;
+
+    while((*head) != NULL)
+    {
+        prev = *head;
+       (*head) = (*head)->next;
+       free(prev);
+       prev = NULL;
+    }
+}
+
+void ft_clean_stack(Node **stack)
+{
+    Node *current;
+
+    current = *stack;
+    while (current != NULL)
+    {
+        current->rev = 0;
+        current->rot = 0;
+        current->terget_val = 0;
+        current->type = 0;
+        current->target = NULL;
+        current = current->next;
+    }
+}
+
