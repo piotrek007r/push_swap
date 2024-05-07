@@ -3,144 +3,108 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
+/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/29 13:22:06 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/06 23:02:39 by piotr            ###   ########.fr       */
+/*   Updated: 2024/05/07 17:59:54 by pruszkie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-Node print_list(Node *head)
+void	ft_sort_three_a(t_Node **stack_a, t_Node **stack_b)
 {
-    Node *current;
+	t_Node	*max;
 
-    current = head;
-    while (current != NULL)
-    {
-        printf("Node: %d -num: %d -val: %d - type %d rot %d rev %d\n", current->index, current->number, current->terget_val, current->type, current->rot, current->rev);
-        
-        current = current->next;
-    }
+	max = ft_find_max(*stack_a, (*stack_a)->number);
+	if (max->index == 1)
+		ft_operations(stack_a, stack_b, 6);
+	if (max->index == 2)
+		ft_operations(stack_a, stack_b, 9);
+	if ((*stack_a)->number > (*stack_a)->next->number)
+		ft_operations(stack_a, stack_b, 1);
 }
 
-Node *ft_list_cretion (Node *head, int num)
+void	ft_final_positioning(t_Node **stack_a, t_Node **stack_b)
 {
-    Node *new_node = malloc(sizeof(Node));
-    if (new_node == NULL)
-        ft_error();
-    Node *current;
+	t_Node	*max;
 
-    new_node->number = num;
-    new_node->next = NULL;
-    current = head;
-    if (head == NULL)
-        return (new_node);
-    else
-    {   
-        while (current->next != NULL)
-            current = current->next;
-        current->next = new_node;
-    }
-    return (head);
+	max = ft_find_max(*stack_a, (*stack_a)->number);
+	ft_rot_rev(&max, ft_count_nodes(*stack_a));
+	max->rot += 1;
+	max->rev -= 1;
+	ft_rot_rev_on_a(&max, stack_a, stack_b);
 }
 
-void ft_sort_three_a(Node **stack_a, Node **stack_b)
+void	ft_sorting_alg_part2(t_Node **stack_a, t_Node **stack_b, int stack_len)
 {
-    Node *max;
-    
-    max = ft_find_max(*stack_a, (*stack_a)->number);
-    if (max->index == 1)
-        ft_operations(stack_a, stack_b, 6);
-    if (max->index == 2)
-        ft_operations(stack_a, stack_b, 9);
-
-    if ((*stack_a)->number > (*stack_a)->next->number)
-        ft_operations(stack_a, stack_b, 1);   
+	if (stack_len == 4)
+		ft_operations(stack_a, stack_b, 4);
+	else
+	{
+		ft_operations(stack_a, stack_b, 4);
+		ft_operations(stack_a, stack_b, 4);
+		ft_push_a_to_b(stack_a, stack_b);
+	}
+	ft_sort_three_a(stack_a, stack_b);
+	ft_push_b_to_a(stack_a, stack_b);
+	ft_final_positioning(stack_a, stack_b);
 }
 
-void ft_final_positioning(Node **stack_a, Node **stack_b)
+void	ft_sorting_alg(t_Node **stack_a)
 {
-    Node *max;
-    
-    max = ft_find_max(*stack_a, (*stack_a)->number);
-    ft_rot_rev(&max, ft_count_nodes(*stack_a));
-    max->rot += 1;
-    max->rev -= 1;
-    ft_rot_rev_on_a(&max, stack_a, stack_b);
+	t_Node	*stack_b;
+	int		stack_len;
+
+	stack_b = NULL;
+	stack_len = ft_count_nodes(*stack_a);
+	ft_error_dup(*stack_a);
+	ft_sign_index(*stack_a);
+	if (*stack_a == NULL || (*stack_a)->next == NULL)
+		return ;
+	if (stack_len == 2)
+	{
+		if (((*stack_a)->number >= (*stack_a)->next->number))
+			ft_operations(stack_a, &stack_b, 1);
+		return ;
+	}
+	ft_is_sorted(*stack_a);
+	if (stack_len == 3)
+	{
+		ft_sort_three_a(stack_a, &stack_b);
+		return ;
+	}
+	ft_sorting_alg_part2(stack_a, &stack_b, stack_len);
 }
 
-void ft_sorting_alg_part2(Node **stack_a, Node **stack_b, int stack_len)
+int	main(int argc, char *argv[])
 {
-    if (stack_len == 4)
-        ft_operations(stack_a, stack_b, 4);
-    else 
-    {
-        ft_operations(stack_a, stack_b, 4);
-        ft_operations(stack_a, stack_b, 4);
-        ft_push_a_to_b(stack_a, stack_b);   
-    }
-    ft_sort_three_a(stack_a, stack_b);
-    ft_push_b_to_a(stack_a, stack_b);
-    ft_final_positioning(stack_a, stack_b);
+	int		i;
+	int		j;
+	long	*arr;
+	int		num_of_int;
+	t_Node	*stack_a;
+
+	stack_a = NULL;
+	i = 1;
+	num_of_int = 0;
+	while (argc > i)
+	{
+		arr = ft_split_int(argv[i], &num_of_int);
+		j = 0;
+		while (num_of_int > j)
+		{
+			stack_a = ft_list_cretion(stack_a, arr[j]);
+			j++;
+		}
+		free(arr);
+		i++;
+	}
+	ft_sorting_alg(&stack_a);
+	delete_list(&stack_a);
 }
 
-void ft_sorting_alg(Node **stack_a)
-{
-    Node *stack_b;
-    int stack_len;
-
-    stack_b = NULL;
-    stack_len = ft_count_nodes(*stack_a);
-    ft_error_dup(*stack_a);
-    ft_sign_index(*stack_a);
-    if (*stack_a == NULL || (*stack_a)->next == NULL)
-        return;
-    if (stack_len == 2)
-    {
-        if (((*stack_a)->number >= (*stack_a)->next->number))
-            ft_operations(stack_a, &stack_b, 1);
-        return;
-    }
-    ft_is_sorted(*stack_a);
-    if (stack_len == 3)
-    {
-        ft_sort_three_a(stack_a, &stack_b);
-        return;
-    }
-    ft_sorting_alg_part2(stack_a, &stack_b, stack_len);
-}
-
-int main(int argc, char *argv[])
-{
-    int i;
-    int j;
-    long *arr;
-    int num_of_int;
-    Node *stack_a;
-
-    stack_a = NULL;
-    i = 1;
-    num_of_int = 0;
-    while (argc > i)
-    {
-        arr = ft_split_int(argv[i], &num_of_int);
-        j = 0;
-        while (num_of_int > j)
-        {
-            stack_a = ft_list_cretion(stack_a, arr[j]);
-            j++;
-        }
-        free(arr);
-        i++;
-    }
-    ft_sorting_alg(&stack_a);
-    // print_list(stack_a);
-
-    delete_list(&stack_a);
-}
-
+// print_list(stack_a);
 /*
 example:
 "  -+12 23 111   /15 3 dd"
@@ -153,40 +117,69 @@ example:
 Sure, here are five similar tests for your function:
 
 1. `"20 100 90 -60 176 122 -40 260 50 -20 148 180 0 280 -100 202 220 80 304 10"`
-2. `"-30 150 135 -90 264 183 -60 390 75 -30 222 270 0 420 -150 303 330 120 456 15"`
-3. `"40 200 180 -120 352 244 -80 520 100 -40 296 360 0 560 -200 404 440 160 608 20"`
-4. `"-50 250 225 -150 440 305 -100 650 125 -50 370 450 0 700 -250 505 550 200 760 25"`
-5. `"60 300 270 -180 528 366 -120 780 150 -60 444 540 0 840 -300 606 660 240 912 30"`
+2. `"-30 150 135 -90 264 183 -60 390 75 -30 222 270 0 420
+	-150 303 330 120 456 15"`
+3. `"40 200 180 -120 352 244 -80 520 100 -40 296 360 0 560
+	-200 404 440 160 608 20"`
+4. `"-50 250 225 -150 440 305 -100 650 125 -50 370 450 0 700
+	-250 505 550 200 760 25"`
+5. `"60 300 270 -180 528 366 -120 780 150 -60 444 540 0 840
+	-300 606 660 240 912 30"`
 
- "0 300 270 -180 528 366 -120 78 54 1048 3 45 12 0 -69 1011 354 87 43 666 19 5 97 888 33 14 777"
+ "0 300 270 -180 528 366 -120 78 54 1048 3 45 12 0
+	-69 1011 354 87 43 666 19 5 97 888 33 14 777"
 */
-
-
 
 // testing functions:
 
+// t_Node print_list(t_Node *head)
+//{
+//    t_Node *current;
 
+//    current = head;
+//    while (current != NULL)
+//    {
+//        printf("t_Node: %d -num: %d -val: %d - type %d rot %d rev %d\n",
+//	current->index, current->number, current->terget_val, current->type,
+//	current->rot, current->rev);
 
-// void test_foo(Node **stack_a, Node **stack_b)
+//        current = current->next;
+//    }
+//}
+
+// void test_foo(t_Node **stack_a, t_Node **stack_b)
 // {
 //     int key;
 
 //     key = 0;
-//     while (1)
-//     {
+//    // while (1)
+//    // {
 //         printf("Type a instruction key: ");
-//         scanf("%d", &key);
-//         ft_operations(stack_a, stack_b, key);
-//         if (key == 0)
-//             break;
+//        // scanf("%d", &key);
+//        // ft_operations(stack_a, stack_b, key);
+//        // if (key == 0)
+//        //     break ;
 //         printf("\nstack a\n");
 //         printf("-------------\n");
 //         print_list(*stack_a);
 //         printf("\nstack b:\n");
 //         printf("-------------\n");
 //         print_list(*stack_b);
-//     }
+//    // }
 // }
 
+// void ft_clean_stack(t_Node **stack)
+//{
+//    t_Node *current;
 
-
+//    current = *stack;
+//    while (current != NULL)
+//    {
+//        current->rev = 0;
+//        current->rot = 0;
+//        current->terget_val = 0;
+//        current->type = 0;
+//        current->target = NULL;
+//        current = current->next;
+//    }
+//}

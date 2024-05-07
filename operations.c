@@ -3,116 +3,107 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
+/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/29 13:16:40 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/06 11:09:02 by piotr            ###   ########.fr       */
+/*   Updated: 2024/05/07 17:59:42 by pruszkie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-Node *ft_swap_op(Node *head)
+t_Node	*ft_swap_op(t_Node *head)
 {
-    Node *temp;
-    
-    if (head == NULL || head->next == NULL) 
-        return head;
-    temp = head->next;
-    head->next = temp->next;
-    temp->next = head;
-    head = temp;
-    
-    ft_sign_index(head);
+	t_Node	*temp;
 
-    return head;
+	if (head == NULL || head->next == NULL)
+		return (head);
+	temp = head->next;
+	head->next = temp->next;
+	temp->next = head;
+	head = temp;
+	ft_sign_index(head);
+	return (head);
 }
 
-void ft_push_op(Node **stack_src, Node **stack_dest)
+void	ft_push_op(t_Node **stack_src, t_Node **stack_dest)
 {
-    Node *node_to_push;
+	t_Node	*node_to_push;
 
-    if (*stack_src== NULL)
-    {
-        return;
-    }
-    node_to_push = *stack_src;
-    *stack_src = (*stack_src)->next;
-    node_to_push->next = *stack_dest;
-    *stack_dest = node_to_push;
-
-    ft_sign_index(*stack_src);
-    ft_sign_index(*stack_dest);
+	if (*stack_src == NULL)
+	{
+		return ;
+	}
+	node_to_push = *stack_src;
+	*stack_src = (*stack_src)->next;
+	node_to_push->next = *stack_dest;
+	*stack_dest = node_to_push;
+	ft_sign_index(*stack_src);
+	ft_sign_index(*stack_dest);
 }
 
-Node *ft_rotate_op(Node *head)
+t_Node	*ft_rotate_op(t_Node *head)
 {
-    Node *first_node;
-    Node *last_node;
-    Node *prev;
+	t_Node	*first_node;
+	t_Node	*last_node;
+	t_Node	*prev;
 
-    if (head == NULL || head->next == NULL)
-        return head;
-
-    first_node = head;
-    last_node = head;
-    while (last_node->next != NULL)
-    {
-        prev = last_node;
-        last_node = last_node->next;
-    }
-    head = head->next;
-    // Move the first node to the end
-    last_node->next = first_node;
-    last_node->next->next = NULL;
-
-    ft_sign_index(head);
-
-    return head;
+	if (head == NULL || head->next == NULL)
+		return (head);
+	first_node = head;
+	last_node = head;
+	while (last_node->next != NULL)
+	{
+		prev = last_node;
+		last_node = last_node->next;
+	}
+	head = head->next;
+	last_node->next = first_node;
+	last_node->next->next = NULL;
+	ft_sign_index(head);
+	return (head);
 }
 
-Node *ft_rotaterev_op(Node *head)
+t_Node	*ft_rotaterev_op(t_Node *head)
 {
-    Node *first_node;
-    Node *last_node;
-    Node *prev;
+	t_Node	*first_node;
+	t_Node	*last_node;
+	t_Node	*prev;
 
-    if (head == NULL || head->next == NULL)
-        return head;
-
-    first_node = head;
-    last_node = head;
-    while (last_node->next != NULL)
-    {
-        prev = last_node;
-        last_node = last_node->next;
-    }
-    last_node->next = head;
-    prev->next = NULL;
-
-    ft_sign_index(last_node);
-
-    return last_node;
+	if (head == NULL || head->next == NULL)
+		return (head);
+	first_node = head;
+	last_node = head;
+	while (last_node->next != NULL)
+	{
+		prev = last_node;
+		last_node = last_node->next;
+	}
+	last_node->next = head;
+	prev->next = NULL;
+	ft_sign_index(last_node);
+	return (last_node);
 }
 
-void ft_operations(Node **stack_a, Node **stack_b, int key)
+void	ft_operations(t_Node **stack_a, t_Node **stack_b, int key)
 {
-
-    if ((key == 1) || (key == 3))
-       *stack_a = ft_swap_op(*stack_a);
-    if ((key == 2) || (key == 3))
-       *stack_b = ft_swap_op(*stack_b);
-    if (key == 4)
-        ft_push_op(stack_a, stack_b);
-    if (key == 5)
-        ft_push_op(stack_b, stack_a);
-    if ((key == 6) || (key == 8))
-        *stack_a = ft_rotate_op(*stack_a);
-    if ((key == 7) || (key == 8))
-        *stack_b = ft_rotate_op(*stack_b);
-    if ((key == 9) || (key == 11))
-        *stack_a = ft_rotaterev_op(*stack_a);
-    if ((key == 10) || (key == 11))
-        *stack_b = ft_rotaterev_op(*stack_b);
-    ft_print_output(key);
+	if ((key == 1) || (key == 3))
+		*stack_a = ft_swap_op(*stack_a);
+	if ((key == 2) || (key == 3))
+		*stack_b = ft_swap_op(*stack_b);
+	if (key == 4)
+		ft_push_op(stack_a, stack_b);
+	if (key == 5)
+		ft_push_op(stack_b, stack_a);
+	if ((key == 6) || (key == 8))
+		*stack_a = ft_rotate_op(*stack_a);
+	if ((key == 7) || (key == 8))
+		*stack_b = ft_rotate_op(*stack_b);
+	if ((key == 9) || (key == 11))
+		*stack_a = ft_rotaterev_op(*stack_a);
+	if ((key == 10) || (key == 11))
+		*stack_b = ft_rotaterev_op(*stack_b);
+	ft_print_output(key);
 }
+
+	// test_foo(stack_a, stack_b);

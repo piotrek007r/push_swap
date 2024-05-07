@@ -1,90 +1,108 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/05/07 16:13:57 by pruszkie          #+#    #+#             */
+/*   Updated: 2024/05/07 18:02:58 by pruszkie         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
-# include <stdlib.h>
-# include <stdio.h>
-# include <unistd.h>
 # include <limits.h>
 # include <stdbool.h>
+# include <stdio.h>
+# include <stdlib.h>
 # include <string.h>
+# include <unistd.h>
 
-typedef struct Node
+typedef struct t_Node
 {
-    int number;
-    int index;
-    int terget_val;
-    int rot;
-    int type;
-    int rev;
-    struct Node *next;
-    struct Node *target;
-} Node;
+	int				number;
+	int				index;
+	int				terget_val;
+	int				rot;
+	int				type;
+	int				rev;
+	struct t_Node	*next;
+	struct t_Node	*target;
+}					t_Node;
 
 // main function;
 
-
+t_Node				*ft_list_cretion(t_Node *head, int num);
 
 // utility functions
 
-long ft_atoi(char *str);
-int ft_count_nodes(Node *head);
-Node *ft_sign_index(Node *head);
-char *ft_strncpy(char *dest, char *str, int num);
-void ft_print_output(int key);
-void ft_clean_stack(Node **stack);
-void delete_list(Node **head);
+long				ft_atoi(char *str);
+int					ft_count_nodes(t_Node *head);
+t_Node				*ft_sign_index(t_Node *head);
+char				*ft_strncpy(char *dest, char *str, int num);
+void				ft_print_output(int key);
+void				ft_clean_stack(t_Node **stack);
+void				delete_list(t_Node **head);
 
 // error handling
 
-void ft_error(void);
-void is_in_range(long *arr, int block_num);
-void ft_error_dup(Node *head);
-void ft_is_sorted(Node *head);
+void				ft_error(void);
+void				is_in_range(long *arr, int block_num);
+void				ft_error_dup(t_Node *head);
+void				ft_is_sorted(t_Node *head);
 
 // input formatting
 
-int is_digit(char c);
-int is_space(char c);
-int ft_block_count(char *str);
-void ft_extract(char *str, long **arr, int block_num);
-long *ft_split_int(char *str, int *block_num);
+int					is_digit(char c);
+int					is_space(char c);
+int					ft_block_count(char *str);
+void				ft_extract(char *str, long **arr, int block_num);
+long				*ft_split_int(char *str, int *block_num);
 
 // operations
 
-Node *ft_swap_op(Node *head);
-void ft_push_op(Node **stack_src, Node **stack_dest);
-Node *ft_rotate_op(Node *head);
-Node *ft_rotaterev_op(Node *head);
-void ft_operations(Node **stack_a, Node **stack_b, int key);
+t_Node				*ft_swap_op(t_Node *head);
+void				ft_push_op(t_Node **stack_src, t_Node **stack_dest);
+t_Node				*ft_rotate_op(t_Node *head);
+t_Node				*ft_rotaterev_op(t_Node *head);
+void				ft_operations(t_Node **stack_a, t_Node **stack_b, int key);
 
 // targeting
 
-Node *ft_get_node_to_push(Node *stack_a);
-Node *ft_target(Node **stack_b, Node *cur, int *fl);
-Node *ft_find_max(Node *stack_b, int num);
-Node *ft_target_in_a(Node **stack_b, Node *cur, int *fl);
+t_Node				*ft_get_node_to_push(t_Node *stack_a);
+t_Node				*ft_target(t_Node **stack_b, t_Node *cur, int *fl);
+t_Node				*ft_find_max(t_Node *stack_b, int num);
+t_Node				*ft_target_in_a(t_Node **stack_b, t_Node *cur, int *fl);
 
 // calculations
 
-void ft_rot_rev(Node **curr, int len);
-int ft_cheapest_typing(Node **curr, int arr[]);
-void ft_calc_case1(Node **curr);
-void ft_calc_case2(Node **curr);
-void ft_calc_case3(Node **curr);
-void ft_calc_case4(Node **curr);
-int ft_calc_case5(Node **curr, Node **target);
-int ft_calc_case6(Node **curr, Node **target);
-void ft_calc_main(Node **curr, Node **target, Node *stack_a, Node *stack_b);
+void				ft_rot_rev(t_Node **curr, int len);
+int					ft_cheapest_typing(t_Node **curr, int arr[]);
+void				ft_calc_case1(t_Node **curr);
+void				ft_calc_case2(t_Node **curr);
+void				ft_calc_case3(t_Node **curr);
+void				ft_calc_case4(t_Node **curr);
+int					ft_calc_case5(t_Node **curr, t_Node **target);
+int					ft_calc_case6(t_Node **curr, t_Node **target);
+void				ft_calc_main(t_Node **curr, t_Node **target,
+						t_Node *stack_a, t_Node *stack_b);
 
 // movements
 
-void ft_swap_push(Node **src, Node **dest, Node *to_push);
-void ft_rotate_push(Node **src, Node **dest, Node **to_push);
-void ft_reverse_push(Node **src, Node **dest, Node **to_push);
-void ft_rot_rev_push(Node **src, Node **dest, Node *to_push);
-void ft_rev_rot_push(Node **src, Node **dest, Node *to_push);
-void ft_push_to_b(Node **src, Node **dest);
-void ft_rot_rev_on_a(Node **target, Node **stack_a, Node **stack_b);
-void ft_push_a_to_b(Node **stack_a, Node **stack_b);
-void ft_push_b_to_a(Node **stack_a, Node **stack_b);
+void				ft_swap_push(t_Node **src, t_Node **dest, t_Node *to_push);
+void				ft_rotate_push(t_Node **src, t_Node **dest,
+						t_Node **to_push);
+void				ft_reverse_push(t_Node **src, t_Node **dest,
+						t_Node **to_push);
+void				ft_rot_rev_push(t_Node **src, t_Node **dest,
+						t_Node *to_push);
+void				ft_rev_rot_push(t_Node **src, t_Node **dest,
+						t_Node *to_push);
+void				ft_push_to_b(t_Node **src, t_Node **dest);
+void				ft_rot_rev_on_a(t_Node **target, t_Node **stack_a,
+						t_Node **stack_b);
+void				ft_push_a_to_b(t_Node **stack_a, t_Node **stack_b);
+void				ft_push_b_to_a(t_Node **stack_a, t_Node **stack_b);
 
 #endif
