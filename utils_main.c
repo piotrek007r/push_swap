@@ -6,7 +6,7 @@
 /*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/07 16:02:35 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/08 11:21:00 by piotr            ###   ########.fr       */
+/*   Updated: 2024/05/08 22:38:12 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ t_Node	*ft_sign_index(t_Node *head)
 
 void	ft_print_output(int key)
 {
-	ssize_t ret;
+	ssize_t	ret;
 
 	if (key == 1)
 		ret = write(1, "sa\n", 3);

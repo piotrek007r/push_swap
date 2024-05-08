@@ -6,7 +6,7 @@
 /*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/07 16:13:57 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/08 11:08:44 by piotr            ###   ########.fr       */
+/*   Updated: 2024/05/08 22:43:47 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,10 +40,9 @@ t_Node				*ft_list_cretion(t_Node *head, int num);
 long				ft_atoi(char *str);
 int					ft_count_nodes(t_Node *head);
 t_Node				*ft_sign_index(t_Node *head);
-char				*ft_strncpy(char *dest, char *str, int num);
 void				ft_print_output(int key);
-void				ft_clean_stack(t_Node **stack);
 void				delete_list(t_Node **head);
+void				copy_substring(char *src, char *dest, int start, int end);
 
 // error handling
 
@@ -51,6 +50,7 @@ void				ft_error(void);
 void				is_in_range(long *arr, int block_num);
 void				ft_error_dup(t_Node *head);
 void				ft_is_sorted(t_Node *head);
+void				ft_last_case(char *str);
 
 // input formatting
 
@@ -73,6 +73,8 @@ void				ft_operations(t_Node **stack_a, t_Node **stack_b, int key);
 t_Node				*ft_get_node_to_push(t_Node *stack_a);
 t_Node				*ft_target(t_Node **stack_b, t_Node *cur, int *fl);
 t_Node				*ft_find_max(t_Node *stack_b, int num);
+t_Node				*ft_find_min(t_Node *stack, int num);
+
 t_Node				*ft_target_in_a(t_Node **stack_b, t_Node *cur, int *fl);
 
 // calculations
@@ -104,5 +106,7 @@ void				ft_rot_rev_on_a(t_Node **target, t_Node **stack_a,
 						t_Node **stack_b);
 void				ft_push_a_to_b(t_Node **stack_a, t_Node **stack_b);
 void				ft_push_b_to_a(t_Node **stack_a, t_Node **stack_b);
+
+t_Node				print_list(t_Node *head);
 
 #endif

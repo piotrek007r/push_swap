@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/29 13:22:06 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/07 17:59:54 by pruszkie         ###   ########.fr       */
+/*   Updated: 2024/05/08 22:35:59 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,16 +105,27 @@ int	main(int argc, char *argv[])
 }
 
 // print_list(stack_a);
+// 	t_Node print_list(t_Node *head)
+// {
+//    t_Node *current;
+
+//    current = head;
+//    while (current != NULL)
+//    {
+//        printf("t_Node: %d -num: %d -val: %d - type %d rot %d rev %d\n",
+// 	current->index, current->number, current->terget_val, current->type,
+// 	current->rot, current->rev);
+//        current = current->next;
+//    }
+// }
+
 /*
 example:
 "  -+12 23 111   /15 3 dd"
-" 99 0 25 -38 10 7 42 "  -  from tutorial
 "5 2 7 1 6 3 9 4 8"
 "12 555 64 6   81 158 11   66"
 "10 50 45 -30 88 61 -20 130 25 -10 74 90 0 140 -50 101 110 40 152 5"
 "49 -30 88 61 -20 130 25 27 74 90 0 140 89 101 110 40 152 26 6"
-
-Sure, here are five similar tests for your function:
 
 1. `"20 100 90 -60 176 122 -40 260 50 -20 148 180 0 280 -100 202 220 80 304 10"`
 2. `"-30 150 135 -90 264 183 -60 390 75 -30 222 270 0 420
@@ -131,21 +142,6 @@ Sure, here are five similar tests for your function:
 */
 
 // testing functions:
-
-// t_Node print_list(t_Node *head)
-//{
-//    t_Node *current;
-
-//    current = head;
-//    while (current != NULL)
-//    {
-//        printf("t_Node: %d -num: %d -val: %d - type %d rot %d rev %d\n",
-//	current->index, current->number, current->terget_val, current->type,
-//	current->rot, current->rev);
-
-//        current = current->next;
-//    }
-//}
 
 // void test_foo(t_Node **stack_a, t_Node **stack_b)
 // {
@@ -183,3 +179,5 @@ Sure, here are five similar tests for your function:
 //        current = current->next;
 //    }
 //}
+
+// handy bash command: echo "" | tr '\n' ' '

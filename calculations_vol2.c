@@ -6,7 +6,7 @@
 /*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/07 16:24:28 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/08 10:52:55 by piotr            ###   ########.fr       */
+/*   Updated: 2024/05/08 22:35:36 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,6 @@ int	ft_calc_case5(t_Node **curr, t_Node **target)
 {
 	if ((*curr)->rot >= (*target)->rot)
 		return ((*curr)->rot);
-	else 
+	else
 		return ((*target)->rot);
 }

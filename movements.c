@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   movements.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/07 16:02:02 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/07 18:09:54 by pruszkie         ###   ########.fr       */
+/*   Updated: 2024/05/08 22:39:43 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,7 @@ void	ft_push_b_to_a(t_Node **stack_a, t_Node **stack_b)
 	{
 		target = ft_target_in_a(stack_a, current, &has_bigger);
 		if (has_bigger == 0)
-			target = ft_find_max(*stack_a, current->number);
+			target = ft_find_min(*stack_a, current->number);
 		ft_rot_rev(&target, ft_count_nodes(*stack_a));
 		ft_rot_rev_on_a(&target, stack_a, stack_b);
 		ft_operations(stack_a, stack_b, 5);
@@ -98,3 +98,6 @@ void	ft_push_b_to_a(t_Node **stack_a, t_Node **stack_b)
 		stack_len--;
 	}
 }
+
+		// printf("for b_node %d num %d target is %d\n",
+		// current->index, current->number, target->number);

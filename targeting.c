@@ -6,11 +6,30 @@
 /*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/07 16:02:23 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/08 11:09:39 by piotr            ###   ########.fr       */
+/*   Updated: 2024/05/08 22:38:38 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+t_Node	*ft_find_min(t_Node *stack, int num)
+{
+	t_Node	*curr;
+	t_Node	*max;
+
+	curr = stack;
+	max = stack;
+	while (curr != NULL)
+	{
+		if (num > curr->number)
+		{
+			num = curr->number;
+			max = curr;
+		}
+		curr = curr->next;
+	}
+	return (max);
+}
 
 t_Node	*ft_find_max(t_Node *stack, int num)
 {

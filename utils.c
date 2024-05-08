@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/07 17:34:56 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/07 18:00:28 by pruszkie         ###   ########.fr       */
+/*   Updated: 2024/05/08 23:12:18 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,14 +28,10 @@ long	ft_atoi(char *str)
 		is_negative = -1;
 		str++;
 	}
-	else if (*str == '+')
-		str++;
 	while ((*str >= '0') && (*str <= '9'))
 	{
 		no_error = 1;
-		if (result > 0)
-			result = result * 10;
-		result = result + (*str - '0');
+		result = (result * 10) + *str - '0';
 		str++;
 	}
 	if (!no_error)
@@ -43,23 +39,34 @@ long	ft_atoi(char *str)
 	return (result * is_negative);
 }
 
-char	*ft_strncpy(char *dest, char *str, int num)
+void	copy_substring(char *src, char *dest, int start, int end)
 {
-	int	i;
-
-	i = 0;
-	while (num > i)
+	while (start < end)
 	{
-		dest[i] = str[i];
-		i++;
+		*dest = src[start];
+		dest++;
+		start++;
 	}
-	i = 0;
-	while (str[i])
-	{
-		i++;
-	}
-	if (!is_digit(str[i - 1]))
-		ft_error();
-	dest[i] = '\0';
-	return (dest);
+	*dest = '\0';
 }
+
+// char	*ft_strncpy(char *dest, char *str, int num)
+// {
+// 	int	i;
+
+// 	i = 0;
+// 	while (num > i)
+// 	{
+// 		dest[i] = str[i];
+// 		i++;
+// 	}
+// 	i = 0;
+// 	while (str[i])
+// 	{
+// 		i++;
+// 	}
+// 	if (!is_digit(str[i - 1]))
+// 		ft_error();
+// 	dest[i] = '\0';
+// 	return (dest);
+// }

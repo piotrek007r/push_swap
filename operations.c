@@ -6,7 +6,7 @@
 /*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/29 13:16:40 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/08 11:03:59 by piotr            ###   ########.fr       */
+/*   Updated: 2024/05/08 22:36:44 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,4 +100,4 @@ void	ft_operations(t_Node **stack_a, t_Node **stack_b, int key)
 	ft_print_output(key);
 }
 
-	// test_foo(stack_a, stack_b);
+// test_foo(stack_a, stack_b);

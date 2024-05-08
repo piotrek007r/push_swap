@@ -6,7 +6,7 @@
 /*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/29 13:17:53 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/08 11:06:52 by piotr            ###   ########.fr       */
+/*   Updated: 2024/05/08 22:41:36 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ void	ft_extract(char *str, long **arr)
 			buffer = (char *)malloc(sizeof(char) * (block_size + 2));
 			if (buffer == NULL)
 				exit(1);
-			buffer = ft_strncpy(buffer, str + (begin + 1), (i - begin) + 1);
+			copy_substring(str, buffer, begin + 1, i + 1);
 			(*arr)[curr_block] = ft_atoi(buffer);
 			curr_block++;
 			free(buffer);
@@ -79,6 +79,7 @@ long	*ft_split_int(char *str, int *block_num)
 	arr = (long *)malloc(sizeof(long) * (*block_num));
 	if (arr == NULL)
 		ft_error();
+	ft_last_case(str);
 	ft_extract(str, &arr);
 	is_in_range(arr, *block_num);
 	return (arr);

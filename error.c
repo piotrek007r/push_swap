@@ -6,7 +6,7 @@
 /*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/07 17:41:45 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/08 10:58:04 by piotr            ###   ########.fr       */
+/*   Updated: 2024/05/08 23:12:04 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,11 @@
 
 void	ft_error(void)
 {
-	ssize_t ret;
-    ret = write(1, "Error\n", 6);
-    (void)ret; 
-    exit(1);
+	ssize_t	ret;
+
+	ret = write(2, "Error\n", 6);
+	(void)ret;
+	exit(1);
 }
 
 void	is_in_range(long *arr, int block_num)
@@ -61,6 +62,7 @@ void	ft_is_sorted(t_Node *head)
 
 	curr = head;
 	prev = head;
+	not_sorted = false;
 	while (curr->next != NULL)
 	{
 		prev = curr;
@@ -70,4 +72,21 @@ void	ft_is_sorted(t_Node *head)
 	}
 	if (!not_sorted)
 		exit(1);
+}
+
+void	ft_last_case(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+		i++;
+	while (i >= 0)
+	{
+		if (is_digit(str[i]))
+			break ;
+		if (!is_space(str[i]))
+			ft_error();
+		i--;
+	}
 }

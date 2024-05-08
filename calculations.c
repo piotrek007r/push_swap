@@ -6,7 +6,7 @@
 /*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/07 16:01:38 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/08 10:52:05 by piotr            ###   ########.fr       */
+/*   Updated: 2024/05/08 22:34:24 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ int	ft_calc_case6(t_Node **curr, t_Node **target)
 	if ((*curr)->rev >= (*target)->rev)
 		return ((*curr)->rev);
 	else
-		return ((*target)->rev);	
+		return ((*target)->rev);
 }
 
 void	ft_calc_main(t_Node **curr, t_Node **target, t_Node *stack_a,
