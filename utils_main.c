@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils_main.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/07 16:02:35 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/07 18:00:25 by pruszkie         ###   ########.fr       */
+/*   Updated: 2024/05/08 11:21:00 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,29 +67,31 @@ t_Node	*ft_sign_index(t_Node *head)
 
 void	ft_print_output(int key)
 {
+	ssize_t ret;
+
 	if (key == 1)
-		write(1, "sa", 2);
+		ret = write(1, "sa\n", 3);
 	if (key == 2)
-		write(1, "sb", 2);
+		ret = write(1, "sb\n", 3);
 	if (key == 3)
-		write(1, "ss", 2);
+		ret = write(1, "ss\n", 3);
 	if (key == 4)
-		write(1, "pb", 2);
+		ret = write(1, "pb\n", 3);
 	if (key == 5)
-		write(1, "pa", 2);
+		ret = write(1, "pa\n", 3);
 	if (key == 6)
-		write(1, "ra", 2);
+		ret = write(1, "ra\n", 3);
 	if (key == 7)
-		write(1, "rb", 2);
+		ret = write(1, "rb\n", 3);
 	if (key == 8)
-		write(1, "rr", 2);
+		ret = write(1, "rr\n", 3);
 	if (key == 9)
-		write(1, "rra", 3);
+		ret = write(1, "rra\n", 4);
 	if (key == 10)
-		write(1, "rrb", 3);
+		ret = write(1, "rrb\n", 4);
 	if (key == 11)
-		write(1, "rrr", 3);
-	write(1, "\n", 1);
+		ret = write(1, "rrr\n", 4);
+	(void)ret;
 }
 
 void	delete_list(t_Node **head)

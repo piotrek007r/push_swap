@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   targeting.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/07 16:02:23 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/07 18:00:17 by pruszkie         ###   ########.fr       */
+/*   Updated: 2024/05/08 11:09:39 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,6 @@ t_Node	*ft_target(t_Node **stack_b, t_Node *cur, int *fl)
 {
 	t_Node	*temp;
 	t_Node	*target;
-	t_Node	*max;
 
 	temp = *stack_b;
 	target = NULL;
@@ -76,7 +75,6 @@ t_Node	*ft_target_in_a(t_Node **stack_b, t_Node *cur, int *fl)
 {
 	t_Node	*temp;
 	t_Node	*target;
-	t_Node	*max;
 
 	temp = *stack_b;
 	target = NULL;

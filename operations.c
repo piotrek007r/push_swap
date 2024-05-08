@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/29 13:16:40 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/07 17:59:42 by pruszkie         ###   ########.fr       */
+/*   Updated: 2024/05/08 11:03:59 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,17 +46,13 @@ t_Node	*ft_rotate_op(t_Node *head)
 {
 	t_Node	*first_node;
 	t_Node	*last_node;
-	t_Node	*prev;
 
 	if (head == NULL || head->next == NULL)
 		return (head);
 	first_node = head;
 	last_node = head;
 	while (last_node->next != NULL)
-	{
-		prev = last_node;
 		last_node = last_node->next;
-	}
 	head = head->next;
 	last_node->next = first_node;
 	last_node->next->next = NULL;
@@ -66,13 +62,11 @@ t_Node	*ft_rotate_op(t_Node *head)
 
 t_Node	*ft_rotaterev_op(t_Node *head)
 {
-	t_Node	*first_node;
 	t_Node	*last_node;
 	t_Node	*prev;
 
 	if (head == NULL || head->next == NULL)
 		return (head);
-	first_node = head;
 	last_node = head;
 	while (last_node->next != NULL)
 	{

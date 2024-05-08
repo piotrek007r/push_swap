@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   calculations_vol2.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/07 16:24:28 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/07 17:58:28 by pruszkie         ###   ########.fr       */
+/*   Updated: 2024/05/08 10:52:55 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,6 @@ int	ft_calc_case5(t_Node **curr, t_Node **target)
 {
 	if ((*curr)->rot >= (*target)->rot)
 		return ((*curr)->rot);
-	else if ((*curr)->rot <= (*target)->rot)
+	else 
 		return ((*target)->rot);
 }

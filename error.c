@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   error.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/07 17:41:45 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/07 18:00:56 by pruszkie         ###   ########.fr       */
+/*   Updated: 2024/05/08 10:58:04 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,10 @@
 
 void	ft_error(void)
 {
-	write(1, "Error\n", 6);
-	exit(1);
+	ssize_t ret;
+    ret = write(1, "Error\n", 6);
+    (void)ret; 
+    exit(1);
 }
 
 void	is_in_range(long *arr, int block_num)

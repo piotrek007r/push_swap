@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   str_to_arr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/29 13:17:53 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/07 17:56:51 by pruszkie         ###   ########.fr       */
+/*   Updated: 2024/05/08 11:06:52 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	ft_block_count(char *str)
 	return (count_block);
 }
 
-void	ft_extract(char *str, long **arr, int block_num)
+void	ft_extract(char *str, long **arr)
 {
 	char	*buffer;
 	int		curr_block;
@@ -74,13 +74,12 @@ void	ft_extract(char *str, long **arr, int block_num)
 long	*ft_split_int(char *str, int *block_num)
 {
 	long	*arr;
-	int		i;
 
 	*block_num = ft_block_count(str);
 	arr = (long *)malloc(sizeof(long) * (*block_num));
 	if (arr == NULL)
 		ft_error();
-	ft_extract(str, &arr, *block_num);
+	ft_extract(str, &arr);
 	is_in_range(arr, *block_num);
 	return (arr);
 }

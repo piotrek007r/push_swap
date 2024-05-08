@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pruszkie <pruszkie@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/07 16:13:57 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/07 18:02:58 by pruszkie         ###   ########.fr       */
+/*   Updated: 2024/05/08 11:08:44 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ void				ft_is_sorted(t_Node *head);
 int					is_digit(char c);
 int					is_space(char c);
 int					ft_block_count(char *str);
-void				ft_extract(char *str, long **arr, int block_num);
+void				ft_extract(char *str, long **arr);
 long				*ft_split_int(char *str, int *block_num);
 
 // operations

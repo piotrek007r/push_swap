@@ -1,20 +1,33 @@
 NAME = push_swap
-
+ARCHIVE = push_swap.a
 CC = gcc
+CFLAGS = -Wall -Werror -Wextra -g -O2 
+MAKE_LIB = ar -rcs
 
-FLAGS = -Wall -Wextra -Werror
+SRCS = $(wildcard *.c)
+OBJS = $(SRCS:.c=.o)
 
-SOURCE  =  *.c 
+all : $(NAME)
 
-$(NAME):
-	$(CC) $(FLAGS) $(SOURCE) $(NAME)
+$(NAME) : $(ARCHIVE)
+	$(CC) $< -o $@
 
-all: $(NAME)
+$(ARCHIVE) : $(OBJS)
+	$(MAKE_LIB) $(ARCHIVE) $^
 
-clean:
-	@rm -rf *.o
+%.o : %.c 
+	$(CC) $(CFLAGS) -c $< -o $@ 
 
-fclean: clean
-	@rm -rf $(NAME)
+bonus : 
+	cd ../checker && make
+	
+clean :
+	rm -f $(OBJS) $(ARCHIVE)
 
-re: fclean all
+fclean : clean
+	rm -f $(NAME)
+	cd ../checker && make fclean
+
+re : fclean all
+
+.PHONY : all clean fclea re
