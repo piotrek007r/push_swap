@@ -6,7 +6,7 @@
 /*   By: piotr <piotr@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/07 17:34:56 by pruszkie          #+#    #+#             */
-/*   Updated: 2024/05/08 23:12:18 by piotr            ###   ########.fr       */
+/*   Updated: 2024/05/10 21:24:04 by piotr            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,11 +28,12 @@ long	ft_atoi(char *str)
 		is_negative = -1;
 		str++;
 	}
-	while ((*str >= '0') && (*str <= '9'))
+	else if (*str == '+')
+		str++;
+	while (*str >= '0' && *str++ <= '9')
 	{
 		no_error = 1;
-		result = (result * 10) + *str - '0';
-		str++;
+		result = (result * 10) + *(str - 1) - '0';
 	}
 	if (!no_error)
 		ft_error();
